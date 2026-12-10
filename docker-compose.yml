@@ -82,7 +82,11 @@ services:
     <<: *eliteping
     profiles: ["eliteping", "all"]
     ports: ["3080:1080"]
-    environment: ["VPN_CONFIG=nl4.e-mix.ir.ovpn"]
+    environment: [
+      "VPN_CONFIG=nl4.e-mix.ir.ovpn",
+      "VPN_PROTO=udp",
+      "VPN_EXTRA_ARGS=--verb 4"
+    ]
 
   # ── bridge (macvlan LAN IPs via external docker-ovpn-vlan; see wiki/bridge.md) ─
   vpnbaz-bridge:

@@ -316,6 +316,8 @@ curl --proxy socks5h://127.0.0.1:9090 ifconfig.me
 | :--- | :--- | :--- |
 | `VPN_CONFIG` | `/etc/openvpn/config.ovpn` | Path to the `.ovpn` configuration file inside the container. A bare file name (e.g. `Smart3MTN.ovpn`) is resolved relative to `/etc/openvpn`. |
 | `AUTH_FILE` | `/etc/openvpn/auth.txt` | Path to the credentials file (Line 1: username, Line 2: password). |
+| `VPN_PROTO` | _(empty, keep `.ovpn` setting)_ | Override the OpenVPN transport protocol (`udp`, `udp4`, `udp6`, `tcp`, `tcp4`, `tcp6`, `tcp-client`, `tcp4-client` or `tcp6-client`). Rewrites both standalone `proto`/`proto-force` lines and per-`remote` protocol tokens (`remote host port proto`), and drops `explicit-exit-notify` when switching to TCP, so one `.ovpn` file can be used for both TCP and UDP. |
+| `VPN_EXTRA_ARGS` | _(empty)_ | Additional command-line flags passed directly to `openvpn` (e.g. `--verb 4`, `--port 443`, `--cipher AES-256-GCM`). For protocol switching, prefer `VPN_PROTO` because OpenVPN ignores `--proto` when a `remote` line already specifies a protocol. |
 
 ### OpenConnect / AnyConnect Variables
 
@@ -422,6 +424,8 @@ vpn-nl-socks:
   environment:
     - PROXY_PORT=1080
     - VPN_CONFIG=/etc/openvpn/nl-server.ovpn
+    # - VPN_PROTO=udp                    # optional: override protocol without duplicating .ovpn files
+    # - VPN_EXTRA_ARGS=--verb 4          # optional: extra flags passed directly to openvpn
   ports:
     - "1086:1080"
   volumes:
