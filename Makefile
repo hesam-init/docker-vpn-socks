@@ -7,9 +7,9 @@
 #   make ARGS=...             pass extra flags to docker build
 #   make clean                remove the ovpn-client and openconnect-client images
 #
-#   Build mirrors (DOCKER_REGISTRY, ALPINE_APK_MIRROR) and optional default profiles
-#   (COMPOSE_PROFILES) are read from .env, see .env.example;
-#   unset or empty mirrors mean Docker Hub and the Alpine CDN
+#   Build settings (ALPINE_VERSION, DOCKER_REGISTRY, ALPINE_APK_MIRROR) and optional
+#   default profiles (COMPOSE_PROFILES) are read from .env, see .env.example;
+#   unset or empty mirrors mean Docker Hub and the Alpine CDN (ALPINE_VERSION defaults to 3.25)
 #
 #   make up                   start the selected profile(s) in the background (default P=vpnbaz)
 #   make down                 stop and remove containers (all profiles when P is empty)
@@ -28,16 +28,19 @@
 # Compose resolves `context: ${PWD}/docker` from the environment; pin it to this directory (make -C safe)
 export PWD := $(CURDIR)
 
-# Optional build mirrors and profile defaults, plain KEY=value lines without quotes
+# Optional build settings, mirrors and profile defaults, plain KEY=value lines without quotes
 -include .env
-export DOCKER_REGISTRY ALPINE_APK_MIRROR
+ALPINE_VERSION := $(or $(strip $(ALPINE_VERSION)),3.25)
+export ALPINE_VERSION DOCKER_REGISTRY ALPINE_APK_MIRROR
 
 ARGS ?=
 IMAGES := ovpn-client:latest openconnect-client:latest
 DOCKER_DIR := docker
 COMPOSE_DIR := $(DOCKER_DIR)/compose
 DOCKER_BUILD := docker build --network host \
-	--build-arg DOCKER_REGISTRY=$(DOCKER_REGISTRY) --build-arg ALPINE_APK_MIRROR=$(ALPINE_APK_MIRROR) $(ARGS)
+	--build-arg ALPINE_VERSION=$(ALPINE_VERSION) \
+	--build-arg DOCKER_REGISTRY=$(DOCKER_REGISTRY) \
+	--build-arg ALPINE_APK_MIRROR=$(ALPINE_APK_MIRROR) $(ARGS)
 
 STACK ?= main
 P ?=

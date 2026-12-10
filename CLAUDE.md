@@ -40,7 +40,7 @@ curl --proxy http://127.0.0.1:<port> ifconfig.me      # same port also speaks HT
 
 ## Architecture (spans several files)
 
-**Image layout**: `docker/Dockerfile` has an Alpine 3.24 `base` stage (bash, curl, iptables, iproute2, gost v3, openvpn, openconnect, vpnc for `/etc/vpnc/vpnc-script`) and two targets, `ovpn` and `openconnect`. `docker/.dockerignore` excludes `compose` from the `docker/` build context. Each script under `docker/scripts/` keeps its basename in the image:
+**Image layout**: `docker/Dockerfile` has an Alpine `base` stage (default `ALPINE_VERSION=3.25`, with `bash`, `ca-certificates-bundle`, `curl`, `gost`, `iproute2-minimal`, `iptables`, `tzdata`) and two targets: `ovpn` (adds `openvpn`) and `openconnect` (adds `openconnect` and `vpnc` for `/etc/vpnc/vpnc-script`), all installed with `apk add --no-cache` and cleaned caches. `docker/.dockerignore` excludes `compose` from the `docker/` build context. Each script under `docker/scripts/` keeps its basename in the image:
 
 - `scripts/lib/common.sh` → `/usr/local/lib/vpn-socks/common.sh` (sourced by every script: logging, `validate_proxy_env`, `capture_orig_route`, `save_proxy_env`/`load_proxy_env`)
 - `scripts/tunnel-up.sh` → `/usr/local/bin/tunnel-up.sh` (shared by both targets)
@@ -70,7 +70,7 @@ curl --proxy http://127.0.0.1:<port> ifconfig.me      # same port also speaks HT
 
 ## Constraints
 
-- **Build mirrors come from `.env`**: `DOCKER_REGISTRY` (prefix for `alpine:3.24`) and `ALPINE_APK_MIRROR` (Alpine mirror root; the Dockerfile appends `/v<version>/{main,community}`). The Makefile `-include`s `.env` and exports both; `make build` passes them with `--build-arg` (the `build.args` in `docker/compose/docker-compose.base.yml` mirror them for Compose). Empty or unset means Docker Hub and the Alpine CDN. Keep the Iranian mirrors (`docker.arvancloud.ir`, `http://mirror.arvancloud.ir/alpine`) in the committed `.env.example`; the target deployment has restricted network access.
+- **Build settings and mirrors come from `.env`**: `ALPINE_VERSION` (Alpine base tag, default `3.25`), `DOCKER_REGISTRY` (prefix for `alpine:${ALPINE_VERSION}`), and `ALPINE_APK_MIRROR` (Alpine mirror root; the Dockerfile appends `/v<version>/{main,community}`). The Makefile `-include`s `.env` and exports all three; `make build` passes them with `--build-arg` (the `build.args` in `docker/compose/docker-compose.base.yml` mirror them for Compose). Empty or unset mirrors mean Docker Hub and the Alpine CDN, and empty/unset `ALPINE_VERSION` falls back to `3.25`. Keep the Iranian mirrors (`docker.arvancloud.ir`, `http://mirror.arvancloud.ir/alpine`) in the committed `.env.example`; the target deployment has restricted network access.
 - Containers need `cap_add: NET_ADMIN`, `/dev/net/tun`, and the sysctls `net.ipv4.ip_forward=1` and `net.ipv4.conf.all.src_valid_mark=1`. These are inherited from the base templates, so don't remove them.
 - `configs/<provider>/*.ovpn` are committed. `.env`, `auth.txt` and `*.auth` files are gitignored and must stay out of git.
 

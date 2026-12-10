@@ -91,7 +91,7 @@ Internet (Egress with Remote VPN Gateway IP)
 - **RFC-1918 LAN Bypass**: Local subnets (`10/8`, `172.16/12`, `192.168/16`) automatically bypass the VPN tunnel.
 - **Macvlan Support**: Assign real, dedicated LAN IPs to containers for direct access from any device on your network without host port forwarding (see [wiki/bridge.md](wiki/bridge.md)).
 - **Integrated Docker Healthchecks**: Continual verification of `tun0` interface status and outbound reachability with automated failover and restart support.
-- **Alpine 3.24 Base**: Small (~117 MB) multi-stage Alpine image with optional registry/apk mirrors for restricted networks, set in `.env` (see `.env.example`).
+- **Alpine Multi-Stage Images**: Lean Alpine images (default `ALPINE_VERSION=3.25`, ~91 MB for `ovpn`, ~112 MB for `openconnect`) with only shared runtime dependencies in `base`, protocol-specific packages installed per target stage, and no leftover apk caches; `ALPINE_VERSION` and optional registry/apk mirrors for restricted networks are set in `.env` (see `.env.example`).
 
 ---
 
@@ -113,7 +113,7 @@ docker-ovpn-socks/
 ├── docker-compose.yml          # Standard multi-protocol deployment (port mapping)
 ├── docker/                     # Image source (build context) & additional Compose stacks
 │   ├── .dockerignore           # Excludes compose/ from the Docker build context
-│   ├── Dockerfile              # Multi-stage build: Alpine 3.24 base + gost, ovpn & openconnect targets
+│   ├── Dockerfile              # Multi-stage build: Alpine base + gost, ovpn & openconnect targets
 │   ├── compose/                # Base service templates & test Compose stack
 │   │   ├── docker-compose.base.yml     # Base service templates: ovpn-template & openconnect-template
 │   │   └── docker-compose.test.yml     # Testing compose file for auth-free VPN configs
@@ -246,7 +246,7 @@ services:
 By default the images build from Docker Hub and the official Alpine repos. On a restricted network, copy the mirror settings first:
 
 ```bash
-cp .env.example .env   # DOCKER_REGISTRY=docker.arvancloud.ir, ALPINE_APK_MIRROR=http://mirror.arvancloud.ir/alpine
+cp .env.example .env   # ALPINE_VERSION=3.25, DOCKER_REGISTRY=docker.arvancloud.ir, ALPINE_APK_MIRROR=http://mirror.arvancloud.ir/alpine
 ```
 
 Empty or missing values fall back to the official sources. Write plain `KEY=value` lines without quotes, because the Makefile includes the file directly.

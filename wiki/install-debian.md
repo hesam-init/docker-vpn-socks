@@ -190,7 +190,7 @@ Run a test container. On networks where Docker Hub is unreachable, pull the same
 ```bash
 docker run --rm hello-world
 # or, on restricted networks:
-docker run --rm docker.arvancloud.ir/alpine:3.24 echo ok
+docker run --rm docker.arvancloud.ir/alpine:3.25 echo ok
 ```
 
 Then build the project images from the repo root:

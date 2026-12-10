@@ -1,9 +1,10 @@
 # ═══════════════════════════════════════════════════════════════════════════════
 # BASE STAGE - Alpine + gost (HTTP & SOCKS proxy on one port)
 # ═══════════════════════════════════════════════════════════════════════════════
-# Mirrors come from .env (see .env.example); empty = Docker Hub and the Alpine CDN
+# Build settings and mirrors come from .env (see .env.example); empty mirrors = Docker Hub and the Alpine CDN
 ARG DOCKER_REGISTRY=
-FROM ${DOCKER_REGISTRY:+${DOCKER_REGISTRY}/}alpine:3.24 AS base
+ARG ALPINE_VERSION=3.25
+FROM ${DOCKER_REGISTRY:+${DOCKER_REGISTRY}/}alpine:${ALPINE_VERSION:-3.25} AS base
 
 ARG ALPINE_APK_MIRROR=
 ENV TERM=xterm-256color
@@ -14,19 +15,28 @@ RUN if [ -n "$ALPINE_APK_MIRROR" ]; then \
       printf '%s/%s/main\n%s/%s/community\n' "$ALPINE_APK_MIRROR" "$v" "$ALPINE_APK_MIRROR" "$v" > /etc/apk/repositories; \
     fi
 
-# ── Install base system requirements ─────────────────────────────────────────
-RUN apk add bash ca-certificates tzdata curl \
-    gost openvpn openconnect vpnc \
-    iptables iproute2
+# ── Install shared base requirements ─────────────────────────────────────────
+RUN apk add --no-cache \
+      bash \
+      ca-certificates-bundle \
+      curl \
+      gost \
+      iproute2-minimal \
+      iptables \
+      tzdata
+
+RUN rm -rf /var/cache/apk/* /tmp/*
 
 # ═══════════════════════════════════════════════════════════════════════════════
-# VPN STAGE - OpenVpn Bootstrap
+# VPN STAGE - OpenVPN Bootstrap
 # ═══════════════════════════════════════════════════════════════════════════════
 FROM base AS ovpn
 
+RUN apk add --no-cache openvpn
+RUN rm -rf /var/cache/apk/* /tmp/*
+
 COPY scripts/lib/common.sh /usr/local/lib/vpn-socks/common.sh
-COPY scripts/tunnel-up.sh /usr/local/bin/tunnel-up.sh
-COPY scripts/openvpn-entrypoint.sh /usr/local/bin/openvpn-entrypoint.sh
+COPY scripts/tunnel-up.sh scripts/openvpn-entrypoint.sh /usr/local/bin/
 RUN chmod +x /usr/local/bin/openvpn-entrypoint.sh /usr/local/bin/tunnel-up.sh
 
 CMD ["/usr/local/bin/openvpn-entrypoint.sh"]
@@ -36,10 +46,11 @@ CMD ["/usr/local/bin/openvpn-entrypoint.sh"]
 # ═══════════════════════════════════════════════════════════════════════════════
 FROM base AS openconnect
 
+RUN apk add --no-cache openconnect vpnc
+RUN rm -rf /var/cache/apk/* /tmp/*
+
 COPY scripts/lib/common.sh /usr/local/lib/vpn-socks/common.sh
-COPY scripts/tunnel-up.sh /usr/local/bin/tunnel-up.sh
-COPY scripts/openconnect-hook.sh /usr/local/bin/openconnect-hook.sh
-COPY scripts/openconnect-entrypoint.sh /usr/local/bin/openconnect-entrypoint.sh
+COPY scripts/tunnel-up.sh scripts/openconnect-hook.sh scripts/openconnect-entrypoint.sh /usr/local/bin/
 RUN chmod +x /usr/local/bin/openconnect-entrypoint.sh /usr/local/bin/tunnel-up.sh /usr/local/bin/openconnect-hook.sh
 
 CMD ["/usr/local/bin/openconnect-entrypoint.sh"]

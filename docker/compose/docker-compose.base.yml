@@ -53,6 +53,7 @@ services:
       target: ovpn
       network: host
       args:
+        ALPINE_VERSION: ${ALPINE_VERSION:-3.25}
         DOCKER_REGISTRY: ${DOCKER_REGISTRY:-}
         ALPINE_APK_MIRROR: ${ALPINE_APK_MIRROR:-}
     image: ovpn-client:latest
@@ -81,6 +82,7 @@ services:
       target: openconnect
       network: host
       args:
+        ALPINE_VERSION: ${ALPINE_VERSION:-3.25}
         DOCKER_REGISTRY: ${DOCKER_REGISTRY:-}
         ALPINE_APK_MIRROR: ${ALPINE_APK_MIRROR:-}
     image: openconnect-client:latest
