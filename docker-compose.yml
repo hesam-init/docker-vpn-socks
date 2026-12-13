@@ -17,6 +17,13 @@ x-eliteping: &eliteping
   volumes:
     - ./configs/ovpn-eliteping:/etc/openvpn:ro,z
 
+x-windscribe: &windscribe
+  extends:
+    file: docker/compose/docker-compose.base.yml
+    service: ovpn-template
+  volumes:
+    - ./configs/ovpn-windscribe:/etc/openvpn:ro,z
+
 # vpnbaz OpenConnect preset: set VPN_SERVER; credentials come from configs/ovpn-vpnbaz/auth.txt.
 # Each service sets its own ports and profiles.
 x-vpnbaz-openconnect: &vpnbaz-oc
@@ -53,29 +60,15 @@ services:
     ports: ["1081:1080"]
     environment: ["VPN_CONFIG=Smart9MTN-nl.ovpn"]
 
-  vpnbaz2-socks:
-    <<: *vpnbaz
-    profiles: ["vpnbaz", "ovpn", "all"]
-    ports: ["1082:1080"]
-    environment: ["VPN_CONFIG=Smart10MTN-nl.ovpn"]
-
-  vpnbaz3-socks:
-    <<: *vpnbaz
-    profiles: ["vpnbaz", "ovpn", "all"]
-    ports: ["1083:1080"]
-    environment: ["VPN_CONFIG=Smart11MTN-nl.ovpn"]
-
-  vpnbaz4-socks:
-    <<: *vpnbaz
-    profiles: ["vpnbaz", "ovpn", "all"]
-    ports: ["1084:1080"]
-    environment: ["VPN_CONFIG=Smart12MTN-nl.ovpn"]
-
-  vpnbaz5-socks:
-    <<: *vpnbaz
-    profiles: ["vpnbaz", "ovpn", "all"]
-    ports: ["1085:1080"]
-    environment: ["VPN_CONFIG=Smart1MTN.ovpn"]
+  # ── windscribe (OpenVPN, ports 4080-4085) ────────────────────────────────────
+  windscribe-socks:
+    <<: *windscribe
+    profiles: ["windscribe", "all"]
+    ports: ["4080:1080"]
+    environment: [
+      "VPN_CONFIG=Windscribe-Boston-MIT.ovpn",
+      "VPN_EXTRA_ARGS=--verb 4"
+    ]
 
   # ── eliteping (OpenVPN, ports 3080-3085) ────────────────────────────────────
   eliteping-socks:
@@ -83,7 +76,7 @@ services:
     profiles: ["eliteping", "all"]
     ports: ["3080:1080"]
     environment: [
-      "VPN_CONFIG=nl4.e-mix.ir.ovpn",
+      "VPN_CONFIG=de4.e-mix.ir.ovpn",
       "VPN_PROTO=udp",
       "VPN_EXTRA_ARGS=--verb 4"
     ]
