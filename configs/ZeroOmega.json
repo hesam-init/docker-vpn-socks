@@ -1,0 +1,391 @@
+{
+   "-addConditionsToBottom": false,
+   "-confirmDeletion": true,
+   "-downloadInterval": 1440,
+   "-enableQuickSwitch": false,
+   "-monitorWebRequests": true,
+   "-quickSwitchProfiles": [],
+   "-refreshOnProfileChange": true,
+   "-revertProxyChanges": true,
+   "-showExternalProfile": true,
+   "-showInspectMenu": true,
+   "-showResultProfileOnActionBadgeText": false,
+   "-startupProfileName": "",
+   "schemaVersion": 2,
+   "-exportLegacyRuleList": false,
+   "+SNI3939": {
+      "bypassList": [
+         {
+            "conditionType": "BypassCondition",
+            "pattern": "127.0.0.1"
+         },
+         {
+            "conditionType": "BypassCondition",
+            "pattern": "[::1]"
+         },
+         {
+            "conditionType": "BypassCondition",
+            "pattern": "localhost"
+         }
+      ],
+      "color": "#5f9ea0",
+      "fallbackProxy": {
+         "host": "127.0.0.1",
+         "port": 3939,
+         "scheme": "socks5"
+      },
+      "name": "SNI3939",
+      "profileType": "FixedProfile",
+      "proxyDNS": true,
+      "revision": "1a2ac345c47"
+   },
+   "+V2RayA SOCKS5": {
+      "bypassList": [
+         {
+            "conditionType": "BypassCondition",
+            "pattern": "127.0.0.1"
+         },
+         {
+            "conditionType": "BypassCondition",
+            "pattern": "[::1]"
+         },
+         {
+            "conditionType": "BypassCondition",
+            "pattern": "localhost"
+         }
+      ],
+      "color": "#fffacd",
+      "fallbackProxy": {
+         "host": "127.0.0.1",
+         "port": 20170,
+         "scheme": "socks5"
+      },
+      "name": "V2RayA SOCKS5",
+      "profileType": "FixedProfile",
+      "proxyDNS": true,
+      "revision": "1a2ac345c48"
+   },
+   "+V2RayA Rule SOCKS5": {
+      "bypassList": [
+         {
+            "conditionType": "BypassCondition",
+            "pattern": "127.0.0.1"
+         },
+         {
+            "conditionType": "BypassCondition",
+            "pattern": "[::1]"
+         },
+         {
+            "conditionType": "BypassCondition",
+            "pattern": "localhost"
+         }
+      ],
+      "color": "#fffacd",
+      "fallbackProxy": {
+         "host": "127.0.0.1",
+         "port": 20177,
+         "scheme": "socks5"
+      },
+      "name": "V2RayA Rule SOCKS5",
+      "profileType": "FixedProfile",
+      "proxyDNS": true,
+      "revision": "1a2ac345c49"
+   },
+   "+Hiddify": {
+      "bypassList": [
+         {
+            "conditionType": "BypassCondition",
+            "pattern": "127.0.0.1"
+         },
+         {
+            "conditionType": "BypassCondition",
+            "pattern": "[::1]"
+         },
+         {
+            "conditionType": "BypassCondition",
+            "pattern": "localhost"
+         }
+      ],
+      "color": "#daa520",
+      "fallbackProxy": {
+         "host": "127.0.0.1",
+         "port": 12334,
+         "scheme": "socks5"
+      },
+      "name": "Hiddify",
+      "profileType": "FixedProfile",
+      "proxyDNS": true,
+      "revision": "1a2ac345c4a"
+   },
+   "+Socks1080": {
+      "bypassList": [
+         {
+            "conditionType": "BypassCondition",
+            "pattern": "127.0.0.1"
+         },
+         {
+            "conditionType": "BypassCondition",
+            "pattern": "[::1]"
+         },
+         {
+            "conditionType": "BypassCondition",
+            "pattern": "localhost"
+         }
+      ],
+      "color": "#99ccee",
+      "fallbackProxy": {
+         "host": "127.0.0.1",
+         "port": 1080,
+         "scheme": "socks5"
+      },
+      "name": "Socks1080",
+      "profileType": "FixedProfile",
+      "proxyDNS": true,
+      "revision": "1a2ac345c5f"
+   },
+   "+Socks1081": {
+      "bypassList": [
+         {
+            "conditionType": "BypassCondition",
+            "pattern": "127.0.0.1"
+         },
+         {
+            "conditionType": "BypassCondition",
+            "pattern": "[::1]"
+         },
+         {
+            "conditionType": "BypassCondition",
+            "pattern": "localhost"
+         }
+      ],
+      "color": "#99ccee",
+      "fallbackProxy": {
+         "host": "127.0.0.1",
+         "port": 1081,
+         "scheme": "socks5"
+      },
+      "name": "Socks1081",
+      "profileType": "FixedProfile",
+      "proxyDNS": true,
+      "revision": "1a2ac345c60"
+   },
+   "+Socks1082": {
+      "bypassList": [
+         {
+            "conditionType": "BypassCondition",
+            "pattern": "127.0.0.1"
+         },
+         {
+            "conditionType": "BypassCondition",
+            "pattern": "[::1]"
+         },
+         {
+            "conditionType": "BypassCondition",
+            "pattern": "localhost"
+         }
+      ],
+      "color": "#99ccee",
+      "fallbackProxy": {
+         "host": "127.0.0.1",
+         "port": 1082,
+         "scheme": "socks5"
+      },
+      "name": "Socks1082",
+      "profileType": "FixedProfile",
+      "proxyDNS": true,
+      "revision": "1a2ac345c61"
+   },
+   "+Socks1083": {
+      "bypassList": [
+         {
+            "conditionType": "BypassCondition",
+            "pattern": "127.0.0.1"
+         },
+         {
+            "conditionType": "BypassCondition",
+            "pattern": "[::1]"
+         },
+         {
+            "conditionType": "BypassCondition",
+            "pattern": "localhost"
+         }
+      ],
+      "color": "#99ccee",
+      "fallbackProxy": {
+         "host": "127.0.0.1",
+         "port": 1083,
+         "scheme": "socks5"
+      },
+      "name": "Socks1083",
+      "profileType": "FixedProfile",
+      "proxyDNS": true,
+      "revision": "1a2ac345c62"
+   },
+   "+Socks1084": {
+      "bypassList": [
+         {
+            "conditionType": "BypassCondition",
+            "pattern": "127.0.0.1"
+         },
+         {
+            "conditionType": "BypassCondition",
+            "pattern": "[::1]"
+         },
+         {
+            "conditionType": "BypassCondition",
+            "pattern": "localhost"
+         }
+      ],
+      "color": "#99ccee",
+      "fallbackProxy": {
+         "host": "127.0.0.1",
+         "port": 1084,
+         "scheme": "socks5"
+      },
+      "name": "Socks1084",
+      "profileType": "FixedProfile",
+      "proxyDNS": true,
+      "revision": "1a2ac345c63"
+   },
+   "+Socks1085": {
+      "bypassList": [
+         {
+            "conditionType": "BypassCondition",
+            "pattern": "127.0.0.1"
+         },
+         {
+            "conditionType": "BypassCondition",
+            "pattern": "[::1]"
+         },
+         {
+            "conditionType": "BypassCondition",
+            "pattern": "localhost"
+         }
+      ],
+      "color": "#99ccee",
+      "fallbackProxy": {
+         "host": "127.0.0.1",
+         "port": 1085,
+         "scheme": "socks5"
+      },
+      "name": "Socks1085",
+      "profileType": "FixedProfile",
+      "proxyDNS": true,
+      "revision": "1a2ac345c64"
+   },
+   "+Socks2080": {
+      "bypassList": [
+         {
+            "conditionType": "BypassCondition",
+            "pattern": "127.0.0.1"
+         },
+         {
+            "conditionType": "BypassCondition",
+            "pattern": "[::1]"
+         },
+         {
+            "conditionType": "BypassCondition",
+            "pattern": "localhost"
+         }
+      ],
+      "color": "#00008b",
+      "fallbackProxy": {
+         "host": "127.0.0.1",
+         "port": 2080,
+         "scheme": "socks5"
+      },
+      "name": "Socks2080",
+      "profileType": "FixedProfile",
+      "proxyDNS": true,
+      "revision": "1a2ac345c4b"
+   },
+   "+Socks3080": {
+      "bypassList": [
+         {
+            "conditionType": "BypassCondition",
+            "pattern": "127.0.0.1"
+         },
+         {
+            "conditionType": "BypassCondition",
+            "pattern": "[::1]"
+         },
+         {
+            "conditionType": "BypassCondition",
+            "pattern": "localhost"
+         }
+      ],
+      "color": "#00007b",
+      "fallbackProxy": {
+         "host": "127.0.0.1",
+         "port": 3080,
+         "scheme": "socks5"
+      },
+      "name": "Socks3080",
+      "profileType": "FixedProfile",
+      "proxyDNS": true,
+      "revision": "1a2ac345c4c"
+   },
+   "+Socks4080": {
+      "bypassList": [
+         {
+            "conditionType": "BypassCondition",
+            "pattern": "127.0.0.1"
+         },
+         {
+            "conditionType": "BypassCondition",
+            "pattern": "[::1]"
+         },
+         {
+            "conditionType": "BypassCondition",
+            "pattern": "localhost"
+         }
+      ],
+      "color": "#fa8072",
+      "fallbackProxy": {
+         "host": "127.0.0.1",
+         "port": 4080,
+         "scheme": "socks5"
+      },
+      "name": "Socks4080",
+      "profileType": "FixedProfile",
+      "proxyDNS": true,
+      "revision": "1a2ac345c4d"
+   },
+   "+auto switch": {
+      "color": "#99dd99",
+      "defaultProfileName": "SNI3939",
+      "name": "auto switch",
+      "profileType": "SwitchProfile",
+      "rules": [
+         {
+            "condition": {
+               "conditionType": "HostWildcardCondition",
+               "pattern": "*.ir"
+            },
+            "profileName": "direct"
+         },
+         {
+            "condition": {
+               "conditionType": "HostWildcardCondition",
+               "pattern": "ipnumberia.com"
+            },
+            "profileName": "direct"
+         },
+         {
+            "condition": {
+               "conditionType": "HostWildcardCondition",
+               "pattern": "*digikala.com"
+            },
+            "profileName": "direct"
+         },
+         {
+            "condition": {
+               "conditionType": "HostWildcardCondition",
+               "pattern": "*sanjesh.org"
+            },
+            "profileName": "direct"
+         }
+      ],
+      "revision": "1a2ac345c5e"
+   }
+}
