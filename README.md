@@ -125,6 +125,7 @@ docker-ovpn-socks/
 │       └── lib/common.sh             # Shared helpers sourced by all scripts
 ├── configs/                    # Directory for provider configs & credentials (gitignored)
 │   ├── FoxyProxy.json          # FoxyProxy backup with profiles for the local proxy ports
+│   ├── ZeroOmega.json          # ZeroOmega backup synced with FoxyProxy.json
 │   ├── ovpn-vpnbaz/            # Sample provider directory
 │   └── ovpn-eliteping/         # Sample provider directory
 ├── wiki/
@@ -496,15 +497,28 @@ curl --proxy http://proxyuser:secretpass@127.0.0.1:1080 https://ipinfo.io
 
 Alternatively, set **HTTP Proxy** to the same host and port and check **Also use this proxy for HTTPS**.
 
-### FoxyProxy Profiles
+### FoxyProxy & ZeroOmega Profiles
 
-[`configs/FoxyProxy.json`](configs/FoxyProxy.json) is a ready-made FoxyProxy backup with SOCKS5 profiles (remote DNS on) for the VpnBaz ports `1080`–`1085`, ElitePing ports `1090`–`1093`, and OpenConnect ports `9090`–`9095`. In FoxyProxy, open **Options** → **Import** and import it from this URL, or download it and import the file:
+Install the browser extension:
 
-```text
-https://raw.githubusercontent.com/hesam-init/docker-ovpn-socks/refs/heads/main/configs/FoxyProxy.json
-```
+- **FoxyProxy**: [Chrome Web Store](https://chromewebstore.google.com/detail/foxyproxy/gcknhkkoolaabfmlnjonogaaifnjlfnp)
+- **ZeroOmega** (Proxy SwitchyOmega 3): [Chrome Web Store](https://chromewebstore.google.com/detail/proxy-switchyomega-3-zero/pfnededegaaopdmhkdmcofjmoldfiped)
 
-Importing replaces your current FoxyProxy settings, so export a backup first.
+Both [`configs/FoxyProxy.json`](configs/FoxyProxy.json) and [`configs/ZeroOmega.json`](configs/ZeroOmega.json) provide synced SOCKS5 profiles (remote DNS on) for the local proxy ports (`SNI3939` on `3939`, `V2RayA SOCKS5` on `20170`, `V2RayA Rule SOCKS5` on `20177`, `Hiddify` on `12334`, `Socks1080`–`Socks1085`, `Socks2080`, `Socks3080`, and `Socks4080`).
+
+- **FoxyProxy**: open **Options** → **Import** and import from this URL, or download the file and import it:
+
+  ```text
+  https://raw.githubusercontent.com/hesam-init/docker-ovpn-socks/refs/heads/main/configs/FoxyProxy.json
+  ```
+
+- **ZeroOmega**: open **Options** → **Import/Export** → **Restore from file** and select the downloaded `configs/ZeroOmega.json` (or fetch it from):
+
+  ```text
+  https://raw.githubusercontent.com/hesam-init/docker-ovpn-socks/refs/heads/main/configs/ZeroOmega.json
+  ```
+
+Importing replaces your current extension settings, so export a backup first.
 
 ### Direct LAN Access (Macvlan)
 
